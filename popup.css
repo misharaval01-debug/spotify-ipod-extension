@@ -1,0 +1,651 @@
+/* ─── Reset & Base ───────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Default theme: Classic Pearl */
+  --ipod-body:     #f0ede8;
+  --ipod-body2:    #dedad4;
+  --ipod-screen-bg: #b8e4c9;
+  --ipod-screen-fg: #1a3d2b;
+  --ipod-accent:   #2d8a55;
+  --ipod-wheel:    #e2ddd7;
+  --ipod-wheel-shadow: #b5b0aa;
+  --ipod-center:   #f8f6f3;
+  --ipod-text:     #2c2420;
+  --ipod-subtext:  #7a6f68;
+  --ipod-chrome:   linear-gradient(135deg, #e8e4de 0%, #d4cfc9 50%, #c8c3bc 100%);
+  --font-lcd: 'Courier New', 'Lucida Console', monospace;
+}
+
+html, body {
+  width: 320px;
+  min-height: 520px;
+  background: #1a1a1a;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+#app { width: 320px; position: relative; }
+
+.hidden { display: none !important; }
+.screen { width: 320px; }
+
+/* ─── Login Screen ───────────────────────────────────────────────────────────── */
+#login-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 520px;
+  background: radial-gradient(ellipse at 50% 30%, #2a6640 0%, #0d1f14 100%);
+  padding: 32px 24px;
+  gap: 12px;
+}
+
+.login-logo {
+  font-size: 48px;
+  filter: drop-shadow(0 4px 12px rgba(0,200,80,0.4));
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { filter: drop-shadow(0 4px 12px rgba(0,200,80,0.35)); }
+  50%       { filter: drop-shadow(0 4px 24px rgba(0,200,80,0.7)); }
+}
+
+.login-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #f0ede8;
+  letter-spacing: 0.06em;
+}
+
+.login-sub {
+  font-size: 13px;
+  color: #7ecf98;
+  letter-spacing: 0.04em;
+}
+
+.login-btn {
+  margin-top: 16px;
+  padding: 12px 32px;
+  background: #1DB954;
+  color: #000;
+  font-weight: 700;
+  font-size: 14px;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 20px rgba(29,185,84,0.45);
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(29,185,84,0.6);
+}
+
+.login-btn:active { transform: translateY(0); }
+
+/* ─── iPod Outer Shell ───────────────────────────────────────────────────────── */
+#ipod-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a1a;
+  padding: 20px 16px 24px;
+  min-height: 520px;
+}
+
+.ipod {
+  width: 248px;
+  background: var(--ipod-chrome);
+  background-color: var(--ipod-body);
+  border-radius: 36px;
+  padding: 14px 14px 20px;
+  box-shadow:
+    0 2px 0 rgba(255,255,255,0.7) inset,
+    0 -2px 0 rgba(0,0,0,0.12) inset,
+    0 12px 48px rgba(0,0,0,0.55),
+    0 2px 8px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: background-color 0.4s ease;
+  position: relative;
+}
+
+/* Subtle side shine */
+.ipod::before {
+  content: '';
+  position: absolute;
+  top: 10px; left: 6px;
+  width: 8px;
+  height: 60%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.55) 0%, transparent 100%);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+/* ─── Top Bar ────────────────────────────────────────────────────────────────── */
+.ipod-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.ipod-brand {
+  font-size: 16px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--ipod-text);
+  letter-spacing: -0.02em;
+  opacity: 0.75;
+}
+
+.settings-icon {
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: var(--ipod-subtext);
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s;
+  line-height: 1;
+}
+
+.settings-icon:hover { background: rgba(0,0,0,0.08); color: var(--ipod-text); }
+
+/* ─── LCD Display ────────────────────────────────────────────────────────────── */
+.ipod-display {
+  background: var(--ipod-screen-bg);
+  border-radius: 10px;
+  padding: 3px;
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,0.18),
+    inset 0 2px 4px rgba(0,0,0,0.15),
+    inset 0 0 12px rgba(0,0,0,0.06);
+  transition: background 0.4s ease;
+  overflow: hidden;
+}
+
+.display-inner {
+  background: var(--ipod-screen-bg);
+  border-radius: 8px;
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 150px;
+  transition: background 0.4s ease;
+}
+
+/* Status bar */
+.display-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-lcd);
+  font-size: 9px;
+  color: var(--ipod-screen-fg);
+  opacity: 0.7;
+  letter-spacing: 0.05em;
+}
+
+.battery {
+  width: 20px;
+  height: 8px;
+  border: 1.5px solid var(--ipod-screen-fg);
+  border-radius: 2px;
+  position: relative;
+  opacity: 0.7;
+}
+
+.battery::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.5px;
+  height: 5px;
+  background: var(--ipod-screen-fg);
+  border-radius: 0 1px 1px 0;
+}
+
+.battery-fill {
+  height: 100%;
+  background: var(--ipod-screen-fg);
+  border-radius: 1px;
+  width: 70%;
+  opacity: 0.8;
+  transition: width 1s ease;
+}
+
+/* Album Art */
+.album-art-wrap {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  background: rgba(0,0,0,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+#album-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+#album-art.loaded { display: block; }
+
+.album-art-placeholder {
+  font-size: 30px;
+  color: var(--ipod-screen-fg);
+  opacity: 0.3;
+}
+
+/* Track info */
+.track-info {
+  text-align: center;
+  overflow: hidden;
+}
+
+.track-name-scroll {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.track-name {
+  font-family: var(--font-lcd);
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--ipod-screen-fg);
+  letter-spacing: 0.03em;
+  display: inline-block;
+}
+
+.track-name.scrolling {
+  animation: marquee 8s linear infinite;
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.artist-name {
+  font-family: var(--font-lcd);
+  font-size: 9px;
+  color: var(--ipod-screen-fg);
+  opacity: 0.65;
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Progress bar */
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.time-label {
+  font-family: var(--font-lcd);
+  font-size: 8px;
+  color: var(--ipod-screen-fg);
+  opacity: 0.6;
+  min-width: 22px;
+  text-align: center;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 4px;
+  background: rgba(0,0,0,0.15);
+  border-radius: 2px;
+  position: relative;
+  cursor: pointer;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--ipod-screen-fg);
+  border-radius: 2px;
+  width: 0%;
+  transition: width 1s linear;
+  opacity: 0.8;
+}
+
+.progress-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background: var(--ipod-screen-fg);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  opacity: 0;
+  transition: left 1s linear, opacity 0.2s;
+}
+
+.progress-bar:hover .progress-thumb { opacity: 1; }
+
+/* ─── Click Wheel ────────────────────────────────────────────────────────────── */
+.click-wheel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wheel-outer {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f0ece6, var(--ipod-wheel) 60%, var(--ipod-wheel-shadow));
+  box-shadow:
+    0 4px 16px rgba(0,0,0,0.25),
+    inset 0 2px 0 rgba(255,255,255,0.6),
+    inset 0 -2px 0 rgba(0,0,0,0.12);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.4s ease, box-shadow 0.2s;
+  user-select: none;
+}
+
+.wheel-outer:hover {
+  box-shadow:
+    0 6px 22px rgba(0,0,0,0.3),
+    inset 0 2px 0 rgba(255,255,255,0.65),
+    inset 0 -2px 0 rgba(0,0,0,0.14);
+}
+
+/* Spinning highlight track on hover */
+.wheel-spin-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(transparent 0deg, rgba(255,255,255,0.18) 60deg, transparent 120deg);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.wheel-outer:hover .wheel-spin-track {
+  opacity: 1;
+  animation: spin-highlight 3s linear infinite;
+}
+
+@keyframes spin-highlight {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Cardinal buttons */
+.wheel-btn {
+  position: absolute;
+  background: none;
+  border: none;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--ipod-text);
+  opacity: 0.55;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  padding: 6px;
+  line-height: 1;
+  z-index: 2;
+}
+
+.wheel-btn:hover { opacity: 1; }
+.wheel-btn:active { transform: scale(0.9); }
+
+.wheel-top    { top: 10px;    left: 50%; transform: translateX(-50%); }
+.wheel-bottom { bottom: 10px; left: 50%; transform: translateX(-50%); }
+.wheel-left   { left: 10px;   top: 50%;  transform: translateY(-50%); }
+.wheel-right  { right: 10px;  top: 50%;  transform: translateY(-50%); }
+
+.wheel-top:active    { transform: translateX(-50%) scale(0.9); }
+.wheel-bottom:active { transform: translateX(-50%) scale(0.9); }
+.wheel-left:active   { transform: translateY(-50%) scale(0.9); }
+.wheel-right:active  { transform: translateY(-50%) scale(0.9); }
+
+/* Center button */
+.wheel-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 34%, #ffffff, var(--ipod-center) 65%, #d8d3cc);
+  border: none;
+  box-shadow:
+    0 2px 8px rgba(0,0,0,0.2),
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    inset 0 -1px 0 rgba(0,0,0,0.1);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  transition: box-shadow 0.1s, transform 0.1s;
+}
+
+.wheel-center:hover {
+  box-shadow:
+    0 3px 12px rgba(0,0,0,0.25),
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    inset 0 -1px 0 rgba(0,0,0,0.1);
+}
+
+.wheel-center:active {
+  transform: translate(-50%, -50%) scale(0.95);
+  box-shadow:
+    0 1px 4px rgba(0,0,0,0.2),
+    inset 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.center-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--ipod-accent);
+  opacity: 0.55;
+  transition: opacity 0.2s, background 0.4s;
+}
+
+.wheel-center:hover .center-dot { opacity: 0.9; }
+
+/* ─── Settings Panel ─────────────────────────────────────────────────────────── */
+.settings-panel {
+  position: absolute;
+  top: 0; left: 0;
+  width: 320px;
+  background: #1e1e1e;
+  color: #f0ede8;
+  padding: 16px;
+  min-height: 520px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: slide-in 0.22s ease;
+}
+
+@keyframes slide-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 10px;
+}
+
+#settings-close {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+#settings-close:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+.settings-section-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #888;
+  margin-top: 4px;
+}
+
+/* Theme grid */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.theme-swatch {
+  border-radius: 14px;
+  padding: 8px 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: 2px solid transparent;
+  transition: border-color 0.15s, transform 0.1s;
+  background: #2a2a2a;
+}
+
+.theme-swatch:hover   { transform: scale(1.04); border-color: rgba(255,255,255,0.2); }
+.theme-swatch.active  { border-color: #1DB954; }
+
+.swatch-preview {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.swatch-name {
+  font-size: 9px;
+  color: #ccc;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+/* Custom color row */
+.custom-color-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.custom-color-row label {
+  font-size: 11px;
+  color: #aaa;
+}
+
+.custom-color-row input[type="color"] {
+  width: 32px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  padding: 2px;
+  cursor: pointer;
+  background: #2a2a2a;
+}
+
+.apply-btn {
+  padding: 9px;
+  background: var(--ipod-accent, #2d8a55);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: opacity 0.15s;
+  width: 100%;
+}
+
+.apply-btn:hover { opacity: 0.85; }
+
+.logout-btn {
+  padding: 9px;
+  background: transparent;
+  color: #e05050;
+  border: 1px solid #e05050;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+  width: 100%;
+  margin-top: auto;
+}
+
+.logout-btn:hover { background: #e05050; color: #fff; }
+
+/* ─── Pulse animation for playing state ──────────────────────────────────────── */
+.album-art-wrap.playing::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 8px;
+  border: 2px solid var(--ipod-accent);
+  animation: album-pulse 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes album-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%       { opacity: 0.9; transform: scale(1.03); }
+}
+
+/* ─── Paused overlay ─────────────────────────────────────────────────────────── */
+.album-art-wrap.paused::before {
+  content: '❚❚';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: rgba(255,255,255,0.75);
+  background: rgba(0,0,0,0.35);
+  border-radius: 6px;
+  z-index: 2;
+}
+
+/* ─── Scrollbar hide ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { display: none; }

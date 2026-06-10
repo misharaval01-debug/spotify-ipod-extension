@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPod Now</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Login Screen ─────────────────────────────────── -->
+    <div id="login-screen" class="screen hidden">
+      <div class="login-logo">🎵</div>
+      <h1 class="login-title">iPod Now</h1>
+      <p class="login-sub">Your music. Vintage style.</p>
+      <button id="login-btn" class="login-btn">Connect Spotify</button>
+    </div>
+
+    <!-- ── iPod Body ─────────────────────────────────────── -->
+    <div id="ipod-screen" class="screen hidden">
+
+      <!-- Device shell -->
+      <div class="ipod" id="ipod">
+
+        <!-- Top notch bar -->
+        <div class="ipod-top-bar">
+          <span class="ipod-brand">iPod</span>
+          <button class="settings-icon" id="settings-btn" title="Themes">⚙</button>
+        </div>
+
+        <!-- LCD Screen -->
+        <div class="ipod-display">
+          <div class="display-inner">
+            <!-- Status bar -->
+            <div class="display-statusbar">
+              <span id="status-label">Now Playing</span>
+              <div class="battery">
+                <div class="battery-fill" id="battery-fill"></div>
+              </div>
+            </div>
+
+            <!-- Album Art -->
+            <div class="album-art-wrap">
+              <img id="album-art" src="" alt="Album Art" />
+              <div class="album-art-placeholder" id="art-placeholder">♪</div>
+            </div>
+
+            <!-- Track info -->
+            <div class="track-info">
+              <div class="track-name-scroll">
+                <span id="track-name" class="track-name">—</span>
+              </div>
+              <div id="artist-name" class="artist-name">Connect to Spotify</div>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="progress-wrap">
+              <span id="time-elapsed" class="time-label">0:00</span>
+              <div class="progress-bar" id="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+                <div class="progress-thumb" id="progress-thumb"></div>
+              </div>
+              <span id="time-total" class="time-label">0:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Click Wheel -->
+        <div class="click-wheel" id="click-wheel">
+          <div class="wheel-outer">
+            <!-- Cardinal labels -->
+            <button class="wheel-btn wheel-top"    id="btn-menu">MENU</button>
+            <button class="wheel-btn wheel-right"  id="btn-next">▶▶</button>
+            <button class="wheel-btn wheel-bottom" id="btn-play">▶❚❚</button>
+            <button class="wheel-btn wheel-left"   id="btn-prev">◀◀</button>
+
+            <!-- Center button -->
+            <button class="wheel-center" id="btn-center">
+              <div class="center-dot"></div>
+            </button>
+
+            <!-- Spinning track overlay -->
+            <div class="wheel-spin-track" id="wheel-spin"></div>
+          </div>
+        </div>
+
+      </div>
+      <!-- /ipod -->
+
+    </div>
+    <!-- /ipod-screen -->
+
+    <!-- ── Settings Panel ────────────────────────────────── -->
+    <div id="settings-panel" class="settings-panel hidden">
+      <div class="settings-header">
+        <span>Themes</span>
+        <button id="settings-close">✕</button>
+      </div>
+      <div class="theme-grid" id="theme-grid">
+        <!-- populated by JS -->
+      </div>
+      <div class="settings-section-title">Custom Color</div>
+      <div class="custom-color-row">
+        <label for="custom-body-color">Body</label>
+        <input type="color" id="custom-body-color" value="#f0ede8" />
+        <label for="custom-screen-color">Screen</label>
+        <input type="color" id="custom-screen-color" value="#b8e4c9" />
+        <label for="custom-accent-color">Accent</label>
+        <input type="color" id="custom-accent-color" value="#2d8a55" />
+      </div>
+      <button id="apply-custom" class="apply-btn">Apply Custom</button>
+      <button id="logout-btn" class="logout-btn">Disconnect Spotify</button>
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
